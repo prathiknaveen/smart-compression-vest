@@ -6,9 +6,18 @@ SmartVest is an ESP32-based wearable prototype that reads heart rate, estimated 
 
 > ⚠️ **Research prototype, not a medical device.** Readings have not been clinically validated, and fall detection was tested with simulated MQTT events rather than physical fall trials. Do not use it for emergency response or clinical decisions.
 
+<p align="center">
+  <img src="docs/images/prototype-vest.webp" alt="SmartVest prototype: compression vest with ESP32, MAX30102, TMP117, MPU6050 and AD8232 ECG electrodes" width="520">
+  <br><em>The working prototype: sensors and ECG electrodes integrated into the compression vest</em>
+</p>
+
 ---
 
 ## Architecture
+
+<p align="center">
+  <img src="docs/images/architecture.webp" alt="System architecture: vest sensors to ESP32, MQTT broker, web dashboard and Telegram alerts" width="720">
+</p>
 
 ```
  ┌──────────────── Compression vest ────────────────┐
@@ -34,6 +43,30 @@ SmartVest is an ESP32-based wearable prototype that reads heart rate, estimated 
 - **Export** — download or share the ECG and sensor data as CSV, and the waveform as PNG
 - **Temperature trend** chart, activity log and browser notifications
 
+## Screenshots
+
+### Live dashboard
+
+<p align="center">
+  <img src="docs/images/dashboard.webp" alt="SmartVest dashboard showing heart rate, SpO2, temperature and fall status" width="720">
+</p>
+
+| Fall detected: 10-second cancel window | Fall confirmed: alert sent |
+|---|---|
+| <img src="docs/images/fall-countdown.webp" alt="Fall detected warning with countdown and cancel button" width="360"> | <img src="docs/images/fall-confirmed.webp" alt="Fall confirmed alert on the dashboard" width="360"> |
+
+### ECG capture
+
+<p align="center">
+  <img src="docs/images/ecg-capture.webp" alt="ECG waveform capture with countdown and export buttons" width="620">
+</p>
+
+### Telegram notifications
+
+| Health report with vitals | ECG waveform image sent to Telegram |
+|---|---|
+| <img src="docs/images/telegram-alert.webp" alt="Telegram health report showing heart rate, SpO2 and temperature (location redacted)" width="360"> | <img src="docs/images/telegram-ecg.webp" alt="ECG waveform image delivered through Telegram" width="360"> |
+
 ## Repository layout
 
 | Path | Contents |
@@ -41,6 +74,7 @@ SmartVest is an ESP32-based wearable prototype that reads heart rate, estimated 
 | `firmware/smartvest_esp32/smartvest_esp32.ino` | ESP32 Arduino firmware: sensor acquisition, fall detection, MQTT publishing |
 | `dashboard/index.html` | Single-file web dashboard (MQTT.js over secure WebSocket) |
 | `apps-script/Code.gs` | Google Apps Script web app that relays alerts to Telegram |
+| `docs/images/` | Prototype photo, dashboard screenshots and Telegram notifications |
 
 ## Hardware
 
