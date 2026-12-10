@@ -104,7 +104,8 @@ Total draw is about 110–202 mA (ESP32 with Wi-Fi dominates), giving roughly **
 | `smartvest/fall/pending` | ESP32 → dashboard | `1` starts the 10 s window |
 | `smartvest/fall/cancel` | dashboard → ESP32 | `1` cancels a false alarm |
 | `smartvest/fall/cancel_ack` | ESP32 → dashboard | `1` cancellation acknowledged |
-| `smartvest/ecg_real` | ESP32 → dashboard | ECG sample with `valid` flag |
+| `smartvest/ecg_trial` | ESP32 → dashboard | ECG waveform sample shown on the dashboard |
+| `smartvest/ecg_real` | ESP32 → broker | Raw AD8232 sample with `valid` (lead-off) flag |
 | `smartvest/status` | ESP32 (retained) | `online` |
 
 ## Setup
